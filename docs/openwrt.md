@@ -121,9 +121,11 @@ The vendor web upgrade with `factory.bix` works on this model. On 2026-10-31 two
 
 ## Updating and recovering
 
+Stock U-Boot's `boota` boots one 12 MiB partition at flash offset `0x300000`. U-Boot calls it `RUNTIME1`, stock Linux calls it `RUNTIME`, and OpenWrt uses the same region as `firmware`. The stock 1.1.1.34 web UI can duplicate an image name when the second header lookup fails. See the [serial validation](uart-uboot-validation.md#boot-output) and the [MokerLink 1.1.1.28 report](https://github.com/andrebrait/lg510s-firmware-lab/issues/17#issuecomment-7448634848).
+
 - **Update:** copy a new sysupgrade image to the switch, check it with `sha256sum` and `sysupgrade -T`, then run `sysupgrade -v <image>` in the foreground over SSH, or use LuCI (System -> Backup / Flash Firmware). The configuration is kept unless `-n` is given. The SSH session ends with `Command failed: ubus call system sysupgrade ... (Connection failed)` when procd takes over; that is expected. Do not start it in the background with `nohup ... &`: it is killed when the SSH session closes and nothing is written.
 - **Return to stock:** copy `RUNTIME.bin` to `/tmp` and run `mtd -f write /tmp/RUNTIME.bin firmware`, then `mtd verify /tmp/RUNTIME.bin firmware`.
-- **If OpenWrt does not boot:** stop U-Boot, boot the initramfs as in step 2, and write either image from there.
+- **If OpenWrt does not boot:** interrupt U-Boot and load the OpenWrt initramfs into RAM over TFTP as in [installation step 2](#installing). From that system, restore your saved `RUNTIME.bin` or reinstall OpenWrt with a sysupgrade image.
 - **Last resort:** write the verified programmer dump with the SPI clip.
 
 Stock U-Boot needs no change: its default `bootcmd=boota` loads OpenWrt. Putting `rtk network on` into `bootcmd` was considered and is not needed.

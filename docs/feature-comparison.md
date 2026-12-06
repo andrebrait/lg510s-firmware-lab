@@ -11,7 +11,7 @@ The vendor survey inspected enabled menu pages and their API data, not every fea
 | Item | Observed value |
 |---|---|
 | Model | LG510S-4T2XS; one production unit, one spare unit for experiments |
-| Firmware | 1.1.1.34, March 29, 2025; loader 1.0.0.2; UI lists two image slots, both showing 1.1.1.34 |
+| Firmware | 1.1.1.34, March 29, 2025. Loader 1.0.0.2. The UI showed two entries with the same version on a [single-slot flash layout](openwrt.md#updating-and-recovering) |
 | Ports | TE1–TE4: 10GBASE-T copper with lower-speed modes; TE5–TE6: 10G SFP+ |
 | Web stack | Realtek managed-switch UI, Backbone.js, `cgi/get.cgi?cmd=...` / `cgi/set.cgi?cmd=...`, RSA-wrapped login; HTTP banner Hydra/0.1.8 and extracted `boa` binary |
 | OS | Dump confirms Linux 3.18.24, MIPS32r2 big-endian userspace and uClibc |
@@ -118,7 +118,7 @@ The vendor survey inspected enabled menu pages and their API data, not every fea
 | Copper cable test | main: CLI cable test; no equivalent web page |
 | SFP DDM: temperature, voltage, bias, optical power and LOS | main provides SFP diagnostics; actual fields depend on the module |
 | Multiple users and privilege levels | main uses one administrative password, not equivalent account/role management |
-| Firmware upgrade over HTTP or TFTP; two image slots | main: HTTP upgrade; no equivalent exposed dual-image/TFTP workflow |
+| Firmware upgrade over HTTP or TFTP | main: HTTP upgrade |
 | Configuration save, backup and restore over HTTP or TFTP | main: HTTP configuration operations; no equivalent TFTP workflow |
 | SNMP v1/v2c/v3 views, groups, communities, users, engine ID, traps and notifications | PR #615 adds read-only v2c. Full parity is absent; SNMPv3 cost requires measurement, not a claim of fundamental impossibility on the SoC |
 

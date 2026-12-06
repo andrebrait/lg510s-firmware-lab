@@ -19,7 +19,7 @@ Observed on LG510S-4T2XS firmware 1.1.1.34 through its `home_main.menuTree`, 65 
 | DHCP protection | Snooping/trusted ports/rate settings and IP/MAC binding table |
 | QoS | CoS/DSCP trust and remarking, eight queues, strict/weighted scheduling, CoS/DSCP maps, ingress/egress limits |
 | Diagnostics | Ping, copper cable test, SFP module/DDM information |
-| Management | Accounts, HTTP/SNMP service controls, firmware/config transfers over HTTP or TFTP, two image slots, save/restore/backup |
+| Management | Accounts, HTTP/SNMP service controls, firmware/config transfers over HTTP or TFTP, save/restore/backup |
 | SNMP | Views, groups, communities, users, engine ID, trap events and notification settings |
 
 TCP 22/23/443 were initially closed. That was service state/UI exposure, not proof that SSH/Telnet/HTTPS code was absent. SSH binaries, keys, configuration and native AAA handlers were subsequently found and SSH login was demonstrated.
