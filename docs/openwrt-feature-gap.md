@@ -61,8 +61,9 @@ Driver support is read from source unless the row says it was tested. "CLI" mean
 | ERPS ring protection | Not implemented |
 | Unknown multicast action, DMAC/DIP forwarding choice | Not exposed |
 | Copper cable test | The OpenWrt PHY driver implements cable testing for RTL8224 only; `ethtool --cable-test` on these RTL8264B ports reports "PHY driver does not support cable testing" (tested) |
-| Two firmware image slots | The image uses one `firmware` partition; recovery is U-Boot TFTP plus the saved stock image |
 | Spanning-tree statistics page | `ustp` exposes no status over ubus beyond configuration |
+
+Stock and OpenWrt use the same single firmware slot. See [the flash layout and recovery procedure](openwrt.md#updating-and-recovering).
 
 ## Tracking
 
